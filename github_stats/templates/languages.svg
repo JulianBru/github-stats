@@ -1,159 +1,36 @@
-<svg id="gh-dark-mode-only" width="360" height="210" xmlns="http://www.w3.org/2000/svg">
-<style>
-svg {
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji;
-  font-size: 14px;
-  line-height: 21px;
-}
-
-#background {
-  width: calc(100% - 10px);
-  height: calc(100% - 10px);
-  fill: white;
-  stroke: rgb(225, 228, 232);
-  stroke-width: 1px;
-  rx: 6px;
-  ry: 6px;
-}
-
-#gh-dark-mode-only:target #background {
-  fill: #0d1117;
-  stroke-width: 0.5px;
-}
-
-foreignObject {
-  width: calc(100% - 10px - 32px);
-  height: calc(100% - 10px - 24px);
-}
-
-h2 {
-  margin-top: 0;
-  margin-bottom: 0.75em;
-  line-height: 24px;
-  font-size: 16px;
-  font-weight: 600;
-  color: rgb(36, 41, 46);
-  fill: rgb(36, 41, 46);
-}
-
-#gh-dark-mode-only:target h2 {
-  color: #c9d1d9;
-  fill: #c9d1d9;
-}
-
-ul {
-  list-style: none;
-  padding-left: 0;
-  margin-top: 0;
-  margin-bottom: 0;
-}
-
-li {
-  display: inline-flex;
-  font-size: 12px;
-  margin-right: 2ch;
-  align-items: center;
-  flex-wrap: nowrap;
-  transform: translateX(-500%);
-  animation: slideIn 2s ease-in-out forwards;
-}
-
-@keyframes slideIn {
-  to {
-    transform: translateX(0);
-  }
-}
-
-div.ellipsis {
-  height: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.octicon {
-  fill: rgb(88, 96, 105);
-  margin-right: 0.5ch;
-  vertical-align: top;
-}
-
-#gh-dark-mode-only:target .octicon {
-  color: #8b949e;
-  fill: #8b949e;
-}
-
-.progress {
-  display: flex;
-  height: 8px;
-  overflow: hidden;
-  background-color: rgb(225, 228, 232);
-  border-radius: 6px;
-  outline: 1px solid transparent;
-  margin-bottom: 1em;
-}
-
-#gh-dark-mode-only:target .progress {
-  background-color: rgba(110, 118, 129, 0.4);
-}
-
-.progress-item {
-  outline: 2px solid rgb(225, 228, 232);
-  border-collapse: collapse;
-}
-
-#gh-dark-mode-only:target .progress-item {
-  outline: 2px solid #393f47;
-}
-
-.lang {
-  font-weight: 600;
-  margin-right: 4px;
-  color: rgb(36, 41, 46);
-}
-
-#gh-dark-mode-only:target .lang {
-  color: #c9d1d9;
-}
-
-.percent {
-  color: rgb(88, 96, 105)
-}
-
-#gh-dark-mode-only:target .percent {
-  color: #8b949e;
-}
-</style>
-<g>
-<rect x="5" y="5" id="background" />
-<g>
-<foreignObject x="21" y="17" width="318" height="176">
-<div xmlns="http://www.w3.org/1999/xhtml" class="ellipsis">
-
-<h2>Languages Used (By File Size)</h2>
-
-<div>
-<span class="progress">
-{% for language in stats.languages -%}
-<span style="background-color: {{ language.color }};width: {{ "%.3f"|format(language.percent) }}%;" class="progress-item"></span>
-{%- endfor %}
-</span>
-</div>
-
-<ul>
-
-{% for language in stats.languages %}
-<li style="animation-delay: {{ loop.index0 * 150 }}ms;">
-<svg xmlns="http://www.w3.org/2000/svg" class="octicon" style="fill:{{ language.color }};"
-viewBox="0 0 16 16" version="1.1" width="16" height="16"><path
-fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
-<span class="lang">{{ language.name }}</span>
-<span class="percent">{{ "%.2f"|format(language.percent) }}%</span>
-</li>
+{% extends "base.svg" %}
+{% macro segments(items, y) %}
+{% for s in items %}
+<rect {% if s.light %}class="language" style="--light:{{ s.light }};--dark:{{ s.dark }}"{% else %}class="muted"{% endif %} x="{{ s.x }}" y="{{ y }}" width="{{ s.width }}" height="8"/>
 {% endfor %}
-
-</ul>
-
-</div>
-</foreignObject>
-</g>
-</g>
-</svg>
+{% endmacro %}
+{% macro dot(item, y) %}<circle class="language" style="--light:{{ item.light }};--dark:{{ item.dark }}" cx="{{ item.x + 4 }}" cy="{{ y }}" r="4"/>{% endmacro %}
+{% block label %}Languages by file size{% if card.top %}: {{ card.top.name }} {{ card.top.percent }}{% endif %}{% for x in card.legend %}, {{ x.name }} {{ x.percent }}{% endfor %}{% endblock %}
+{% block style %}
+.top { font-size: 20px; }
+.name { font-weight: 600; }
+.track { fill: var(--track); }
+{% endblock %}
+{% block content %}
+<text class="title" x="20" y="34">Languages</text>
+<text class="muted" x="380" y="34" text-anchor="end">by file size</text>
+{% if card.top %}
+<clipPath id="bar"><rect x="20" y="82" width="360" height="8" rx="4"/></clipPath>
+{{ dot(card.top, card.top.y - 7) }}
+<text class="top" x="36" y="69"><tspan class="name">{{ card.top.name }}</tspan><tspan class="muted" dx="8">{{ card.top.percent }}</tspan></text>
+<g clip-path="url(#bar)">{{ segments(card.bar, 82) }}</g>
+{% if card.zoom %}
+<clipPath id="zoom"><rect x="20" y="98" width="360" height="16" rx="4"/></clipPath>
+<path class="track" d="M{{ card.bar[-1].x }} 90H380V106H20Z"/>
+<g clip-path="url(#zoom)">{{ segments(card.zoom, 106) }}</g>
+<text class="muted" x="20" y="139">{{ card.caption }}</text>
+{% endif %}
+<text class="muted" x="380" y="{{ card.more_y }}" text-anchor="end">{{ card.more }}</text>
+{% for item in card.legend %}
+{{ dot(item, item.y - 4) }}
+<text x="{{ item.x + 14 }}" y="{{ item.y }}">{{ item.name }}<tspan class="muted" dx="6">{{ item.percent }}</tspan></text>
+{% endfor %}
+{% else %}
+<text class="muted" x="20" y="69">No languages found yet</text>
+{% endif %}
+{% endblock %}

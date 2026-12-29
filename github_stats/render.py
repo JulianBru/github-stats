@@ -4,20 +4,23 @@ from pathlib import Path
 
 from jinja2 import Environment, PackageLoader, StrictUndefined
 
+from . import layout
 from .stats import Stats
 
-CARDS = ("overview.svg", "languages.svg")
+CARDS = {"overview.svg": layout.overview, "languages.svg": layout.languages}
 
 _templates = Environment(
     loader=PackageLoader("github_stats"),
     autoescape=True,
     undefined=StrictUndefined,
+    trim_blocks=True,
+    lstrip_blocks=True,
     keep_trailing_newline=True,
 )
 
 
 def render(card: str, stats: Stats) -> str:
-    return _templates.get_template(card).render(stats=stats)
+    return _templates.get_template(card).render(card=CARDS[card](stats))
 
 
 def write_cards(stats: Stats, folder: Path) -> None:

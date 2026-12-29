@@ -1,127 +1,62 @@
-# [GitHub Stats Visualization](https://github.com/jstrieb/github-stats)
+# GitHub Stats
 
-<!--
-https://github.community/t/support-theme-context-for-images-in-light-vs-dark-mode/147981/84
--->
-<a href="https://github.com/jstrieb/github-stats">
-<img src="https://raw.githubusercontent.com/JulianBru/github-stats/master/generated/overview.svg#gh-dark-mode-only" />
-<img src="https://raw.githubusercontent.com/JulianBru/github-stats/master/generated/languages.svg#gh-dark-mode-only" />
-<img src="https://raw.githubusercontent.com/JulianBru/github-stats/master/generated/overview.svg#gh-light-mode-only" />
-<img src="https://raw.githubusercontent.com/JulianBru/github-stats/master/generated/languages.svg#gh-light-mode-only" />
-</a>
+Your GitHub numbers as two images for your profile, private repositories
+included. GitHub Actions redraws them every night, so there is no server to run.
 
-Generate visualizations of GitHub user and repository statistics with GitHub
-Actions. Visualizations can include data for both private repositories, and for
-repositories you have contributed to, but do not own.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="generated/overview.svg#gh-dark-mode-only">
+  <img src="generated/overview.svg" alt="Contributions, lines changed, repositories, stars, forks and views" width="400">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="generated/languages.svg#gh-dark-mode-only">
+  <img src="generated/languages.svg" alt="Languages by file size" width="400">
+</picture>
 
-Generated images automatically switch between GitHub light theme and GitHub
-dark theme.
+## Setup
 
-## Background
+1. Create a copy of this repository with **Use this template**, or push it to a
+   new repository of your own.
+2. Create a [classic personal access token](https://github.com/settings/tokens/new)
+   with the scopes `read:user` and `repo`.
+3. Save it as the [repository secret](../../settings/secrets/actions) `ACCESS_TOKEN`.
+4. Run **Generate Stats Images** once from the [Actions tab](../../actions).
+   After that it updates every night.
 
-When someone views a profile on GitHub, it is often because they are curious
-about a user's open source projects and contributions. Unfortunately, that
-user's stars, forks, and pinned repositories do not necessarily reflect the
-contributions they make to private repositories. The data likewise does not
-present a complete picture of the user's total contributions beyond the current
-year.
+Then add the images to your profile README. Replace `USERNAME` with your name:
 
-This project aims to collect a variety of profile and repository statistics
-using the GitHub API. It then generates images that can be displayed in
-repository READMEs, or in a user's [Profile
-README](https://docs.github.com/en/github/setting-up-and-managing-your-github-profile/managing-your-profile-readme).
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/USERNAME/github-stats/master/generated/overview.svg#gh-dark-mode-only">
+  <img src="https://raw.githubusercontent.com/USERNAME/github-stats/master/generated/overview.svg" alt="GitHub statistics" width="400">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/USERNAME/github-stats/master/generated/languages.svg#gh-dark-mode-only">
+  <img src="https://raw.githubusercontent.com/USERNAME/github-stats/master/generated/languages.svg" alt="Languages" width="400">
+</picture>
+```
 
-Since the project runs on GitHub Actions, no server is required to regularly
-regenerate the images with updated statistics. Likewise, since the user runs
-the analysis code themselves via GitHub Actions, they can use their GitHub
-access token to collect statistics on private repositories that an external
-service would be unable to access.
+Links to the images from older versions of this project keep working.
 
-## Disclaimer
+## Options
 
-Workflow logs of a public repository are public. The code therefore never logs
-repository names, URLs or API responses.
+| Name | Where | Effect |
+| --- | --- | --- |
+| `EXCLUDED` | Secret | Repositories to skip, as `owner/name`, separated by commas |
+| `EXCLUDED_LANGS` | Secret | Languages to skip, separated by commas |
+| `EXCLUDE_FORKED_REPOS` | [Workflow](.github/workflows/main.yml) | `true` counts only repositories you own |
 
-Due to some issues with the GitHub statistics API, there are some situations
-where it returns inaccurate results. Specifically, the repository view count
-statistics and total lines of code modified are probably somewhat inaccurate.
-Unexpectedly, these values will become more accurate over time as GitHub
-caches statistics for your repositories. If GitHub has not finished counting the
-lines of every repository, the card keeps the last complete number, which is
-stored in `generated/state.json`. Additionally, repositories that were
-last contributed to more than a year ago may not be included in the statistics
-due to limitations in the results returned by the API.
+## Good to know
 
-For more information on inaccuracies, see issue
-[#2](https://github.com/jstrieb/github-stats/issues/2),
-[#3](https://github.com/jstrieb/github-stats/issues/3), and
-[#13](https://github.com/jstrieb/github-stats/issues/13).
+- Workflow logs of a public repository are public, so the code does not log
+  repository names, URLs or API responses.
+- GitHub counts changed lines in the background. If it has not finished for
+  every repository, the card keeps the last complete number, which is stored in
+  `generated/state.json`.
+- Views cover the last 14 days and only repositories you can push to.
+- GitHub disables scheduled workflows after 60 days without a commit. You can
+  enable them again in the Actions tab.
 
-# Installation
-
-<!-- TODO: Add details and screenshots -->
-
-1. Create a personal access token (not the default GitHub Actions token) using
-   the instructions
-   [here](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token).
-   Personal access token must have permissions: `read:user` and `repo`. Copy
-   the access token when it is generated – if you lose it, you will have to
-   regenerate the token.
-   - Some users are reporting that it can take a few minutes for the personal
-     access token to work. For more, see 
-     [#30](https://github.com/jstrieb/github-stats/issues/30).
-2. Create a copy of this repository by clicking
-   [here](https://github.com/jstrieb/github-stats/generate). Note: this is
-   **not** the same as forking a copy because it copies everything fresh,
-   without the huge commit history. 
-3. Go to the "Secrets" page of your copy of the repository. If this is the
-   README of your copy, click [this link](../../settings/secrets/actions) to go
-   to the "Secrets" page. Otherwise, go to the "Settings" tab of the
-   newly-created repository and go to the "Secrets" page (bottom left).
-4. Create a new secret with the name `ACCESS_TOKEN` and paste the copied
-   personal access token as the value.
-5. It is possible to change the type of statistics reported by adding other
-   repository secrets. 
-   - To ignore certain repos, add them (in owner/name format e.g.,
-     `jstrieb/github-stats`) separated by commas to a new secret—created as
-     before—called `EXCLUDED`.
-   - To ignore certain languages, add them (separated by commas) to a new
-     secret called `EXCLUDED_LANGS`. For example, to exclude HTML and TeX you
-     could set the value to `html,tex`.
-   - To show statistics only for "owned" repositories and not forks with
-     contributions, add an environment variable (under the `env` header in the
-     [main
-     workflow](https://github.com/jstrieb/github-stats/blob/master/.github/workflows/main.yml))
-     called `EXCLUDE_FORKED_REPOS` with a value of `true`.
-   - These other values are added as secrets by default to prevent leaking
-     information about private repositories. If you're not worried about that,
-     you can change the values directly [in the Actions workflow
-     itself](https://github.com/jstrieb/github-stats/blob/05de1314b870febd44d19ad2f55d5e59d83f5857/.github/workflows/main.yml#L48-L53).
-6. Go to the [Actions
-   Page](../../actions?query=workflow%3A"Generate+Stats+Images") and press "Run
-   Workflow" on the right side of the screen to generate images for the first
-   time. 
-   - The images will be automatically regenerated every 24 hours, but they can
-     be regenerated manually by running the workflow this way.
-7. Take a look at the images that have been created in the
-   [`generated`](generated) folder.
-8. To add your statistics to your GitHub Profile README, copy and paste the
-   following lines of code into your markdown content. Change the `username`
-   value to your GitHub username.
-   ```md
-   ![](https://raw.githubusercontent.com/username/github-stats/master/generated/overview.svg#gh-dark-mode-only)
-   ![](https://raw.githubusercontent.com/username/github-stats/master/generated/overview.svg#gh-light-mode-only)
-   ```
-   ```md
-   ![](https://raw.githubusercontent.com/username/github-stats/master/generated/languages.svg#gh-dark-mode-only)
-   ![](https://raw.githubusercontent.com/username/github-stats/master/generated/languages.svg#gh-light-mode-only)
-   ```
-9. Link back to this repository so that others can generate their own
-   statistics images.
-10. Star this repo if you like it!
-
-
-# Development
+## Development
 
 Requires Python 3.12 or newer.
 
@@ -131,32 +66,7 @@ pytest
 ACCESS_TOKEN=... python -m github_stats --output /tmp/stats
 ```
 
-# Support the Project
+## Credits
 
-There are a few things you can do to support the project:
-
-- Star the repository (and follow me on GitHub for more)
-- Share and upvote on sites like Twitter, Reddit, and Hacker News
-- Report any bugs, glitches, or errors that you find
-
-These things motivate me to keep sharing what I build, and they provide
-validation that my work is appreciated! They also help me improve the
-project. Thanks in advance!
-
-If you are insistent on spending money to show your support, I encourage you to
-instead make a generous donation to one of the following organizations. By advocating
-for Internet freedoms, organizations like these help me to feel comfortable
-releasing work publicly on the Web.
-
-- [Electronic Frontier Foundation](https://supporters.eff.org/donate/)
-- [Signal Foundation](https://signal.org/donate/)
-- [Mozilla](https://donate.mozilla.org/en-US/)
-- [The Internet Archive](https://archive.org/donate/index.php)
-
-
-# Related Projects
-
-- Inspired by a desire to improve upon
-  [anuraghazra/github-readme-stats](https://github.com/anuraghazra/github-readme-stats)
-- Makes use of [GitHub Octicons](https://primer.style/octicons/) to precisely
-  match the GitHub UI
+Based on [jstrieb/github-stats](https://github.com/jstrieb/github-stats) by Jacob
+Strieb. Licensed under the [GPL 3.0](LICENSE).

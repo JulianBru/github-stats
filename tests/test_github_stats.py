@@ -7,6 +7,7 @@ import pytest
 
 from github_stats.client import GitHubClient, GitHubError
 from github_stats.config import Config, ConfigError
+from github_stats.layout import WIDTH, compact, for_dark, languages, overview
 from github_stats.render import CARDS, render, write_cards
 from github_stats.state import fill_from_last_run
 from github_stats.stats import Language, Stats, collect
@@ -181,9 +182,59 @@ def test_config_from_env():
 
 
 @pytest.mark.parametrize("card", CARDS)
-@pytest.mark.parametrize("languages", [(), (Language("C<&>", "#fff", 1, 100.0),)])
+@pytest.mark.parametrize("languages", [(), (Language("C<&>", "#ffffff", 1, 100.0),)])
 def test_cards_are_valid_xml(card, languages):
     ET.fromstring(render(card, Stats(r'<"\1&', languages=languages)))
+
+
+@pytest.mark.parametrize(
+    ("number", "text"),
+    [
+        (0, "0"),
+        (9999, "9,999"),
+        (10_000, "10K"),
+        (999_949, "999.9K"),
+        (999_960, "1M"),
+        (2_500_000_000, "2.5B"),
+        (8_781_902, "8.8M"),
+    ],
+)
+def test_compact(number, text):
+    assert compact(number) == text
+
+
+def test_years_without_contributions_are_shown():
+    bars = overview(Stats("me", contributions_by_year={2023: 50, 2026: 100})).bars
+    assert [bar.label for bar in bars] == ["23", "24", "25", "26"]
+    assert [bar.height for bar in bars] == [34, 1, 1, 68]
+    assert [bar.latest for bar in bars] == [False, False, False, True]
+
+
+def shares(*percents):
+    return tuple(Language(f"Language number {i}", "#000080", 1, p) for i, p in enumerate(percents))
+
+
+@pytest.mark.parametrize(
+    ("percents", "zoomed"),
+    [
+        ((100.0,), False),
+        ((99.18, 0.61, 0.1, 0.05, 0.02, 0.02, 0.012, 0.004, 0.004), True),
+        ((40.0, 30.0, 20.0, 10.0), False),
+        ((12.5,) * 8, False),
+    ],
+)
+def test_language_bars_fill_the_card(percents, zoomed):
+    card = languages(Stats("me", languages=shares(*percents)))
+    assert bool(card.zoom) == zoomed
+    for bar in filter(None, (card.bar, card.zoom)):
+        assert bar[0].x == 20
+        assert bar[-1].x + bar[-1].width == pytest.approx(20 + WIDTH, abs=0.05)
+    assert all(item.x < 20 + WIDTH for item in card.legend)
+
+
+def test_dark_colors_are_only_lightened_when_needed():
+    assert for_dark("#f1e05a") == "#f1e05a"
+    assert for_dark("#000080") != "#000080"
 
 
 def test_write_cards(tmp_path):
