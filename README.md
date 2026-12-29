@@ -43,7 +43,7 @@ Links to the images from older versions of this project keep working.
 | --- | --- | --- |
 | `EXCLUDED` | Secret | Repositories to skip, as `owner/name`, separated by commas |
 | `EXCLUDED_LANGS` | Secret | Languages to skip, separated by commas |
-| `EXCLUDE_FORKED_REPOS` | [Workflow](.github/workflows/main.yml) | `true` counts only repositories you own |
+| `EXCLUDE_FORKED_REPOS` | [Workflow](.github/workflows/generate.yml) | `true` counts only repositories you own |
 
 ## Good to know
 
