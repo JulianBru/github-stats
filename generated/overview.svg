@@ -1,4 +1,4 @@
-<svg id="gh-dark-mode-only" xmlns="http://www.w3.org/2000/svg" width="400" height="220" viewBox="0 0 400 220" role="img" aria-label="Julian on GitHub: 483 contributions, Lines changed: 8.8M, Repositories: 23, Stars: 2, Forks: 0, Views, 14 days: 4">
+<svg id="gh-dark-mode-only" xmlns="http://www.w3.org/2000/svg" width="400" height="220" viewBox="0 0 400 220" role="img" aria-label="Julian on GitHub: 3,275 contributions, Lines changed: 2.8M, Repositories: 23, Stars: 2, Forks: 0, Views, 14 days: 10">
 <style>
 /* Light by default. The #gh-dark-mode-only fragment in the image URL makes the
    root element the :target, which switches to the dark colors. */
@@ -27,12 +27,24 @@ text { fill: var(--text); font-size: 12px; }
 </style>
 <rect class="card" x="0.5" y="0.5" width="399" height="219" rx="8"/>
 <text class="title" x="20" y="34">Julian on GitHub</text>
-<text class="hero" x="18" y="113">483</text>
+<text class="hero" x="18" y="113">3,275</text>
 <text class="hero-label muted" x="20" y="135">contributions, all time</text>
 <g transform="translate(0 53)">
+<path class="year" d="M230 68v-1q0-2 2-2h16q2 0 2 2v1z"/>
+<text class="small muted" x="240" y="82" text-anchor="middle">21</text>
+<path class="year" d="M256 68v-1q0-2 2-2h16q2 0 2 2v1z"/>
+<text class="small muted" x="266" y="82" text-anchor="middle">22</text>
+<path class="year" d="M282 68v-1q0-2 2-2h16q2 0 2 2v1z"/>
+<text class="small muted" x="292" y="82" text-anchor="middle">23</text>
+<path class="year" d="M308 68v-1q0-2 2-2h16q2 0 2 2v1z"/>
+<text class="small muted" x="318" y="82" text-anchor="middle">24</text>
+<path class="year" d="M334 68v-1q0-2 2-2h16q2 0 2 2v1z"/>
+<text class="small muted" x="344" y="82" text-anchor="middle">25</text>
+<path class="latest" d="M360 68v-65q0-3 3-3h14q3 0 3 3v65z"/>
+<text class="small muted" x="370" y="82" text-anchor="middle">26</text>
 </g>
 <path class="rule" d="M20 152.5H380"/>
-<text class="value" x="20.0" y="181">8.8M</text>
+<text class="value" x="20.0" y="181">2.8M</text>
 <text class="small muted" x="20.0" y="198">Lines changed</text>
 <text class="value" x="117.3" y="181">23</text>
 <text class="small muted" x="117.3" y="198">Repositories</text>
@@ -40,6 +52,6 @@ text { fill: var(--text); font-size: 12px; }
 <text class="small muted" x="202.7" y="198">Stars</text>
 <text class="value" x="248.3" y="181">0</text>
 <text class="small muted" x="248.3" y="198">Forks</text>
-<text class="value" x="296.4" y="181">4</text>
+<text class="value" x="296.4" y="181">10</text>
 <text class="small muted" x="296.4" y="198">Views, 14 days</text>
 </svg>
