@@ -1,0 +1,36 @@
+{% extends "base.svg" %}
+{% macro segments(items, y) %}
+{% for s in items %}
+<rect {% if s.light %}class="language" style="--light:{{ s.light }};--dark:{{ s.dark }}"{% else %}class="muted"{% endif %} x="{{ s.x }}" y="{{ y }}" width="{{ s.width }}" height="8"/>
+{% endfor %}
+{% endmacro %}
+{% macro dot(item, y) %}<circle class="language" style="--light:{{ item.light }};--dark:{{ item.dark }}" cx="{{ item.x + 4 }}" cy="{{ y }}" r="4"/>{% endmacro %}
+{% block label %}Languages by file size{% if card.top %}: {{ card.top.name }} {{ card.top.percent }}{% endif %}{% for x in card.legend %}, {{ x.name }} {{ x.percent }}{% endfor %}{% endblock %}
+{% block style %}
+.top { font-size: 20px; }
+.name { font-weight: 600; }
+.track { fill: var(--track); }
+{% endblock %}
+{% block content %}
+<text class="title" x="20" y="34">Languages</text>
+<text class="muted" x="380" y="34" text-anchor="end">by file size</text>
+{% if card.top %}
+<clipPath id="bar"><rect x="20" y="82" width="360" height="8" rx="4"/></clipPath>
+{{ dot(card.top, card.top.y - 7) }}
+<text class="top" x="36" y="69"><tspan class="name">{{ card.top.name }}</tspan><tspan class="muted" dx="8">{{ card.top.percent }}</tspan></text>
+<g clip-path="url(#bar)">{{ segments(card.bar, 82) }}</g>
+{% if card.zoom %}
+<clipPath id="zoom"><rect x="20" y="98" width="360" height="16" rx="4"/></clipPath>
+<path class="track" d="M{{ card.bar[-1].x }} 90H380V106H20Z"/>
+<g clip-path="url(#zoom)">{{ segments(card.zoom, 106) }}</g>
+<text class="muted" x="20" y="139">{{ card.caption }}</text>
+{% endif %}
+<text class="muted" x="380" y="{{ card.more_y }}" text-anchor="end">{{ card.more }}</text>
+{% for item in card.legend %}
+{{ dot(item, item.y - 4) }}
+<text x="{{ item.x + 14 }}" y="{{ item.y }}">{{ item.name }}<tspan class="muted" dx="6">{{ item.percent }}</tspan></text>
+{% endfor %}
+{% else %}
+<text class="muted" x="20" y="69">No languages found yet</text>
+{% endif %}
+{% endblock %}

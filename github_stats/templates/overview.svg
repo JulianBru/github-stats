@@ -1,0 +1,27 @@
+{% extends "base.svg" %}
+{% block label %}{{ card.title }}: {{ card.contributions }} contributions{% for m in card.metrics %}, {{ m.label }}: {{ m.value }}{% endfor %}{% endblock %}
+{% block style %}
+.hero { font-size: 48px; font-weight: 600; letter-spacing: -1.2px; }
+.hero-label { font-size: 13px; }
+.value { font-size: 16px; font-weight: 600; }
+.small { font-size: 11px; }
+.year { fill: var(--bar); }
+.latest { fill: var(--bar-latest); }
+.rule { stroke: var(--border); }
+{% endblock %}
+{% block content %}
+<text class="title" x="20" y="34">{{ card.title }}</text>
+<text class="hero" x="18" y="113">{{ card.contributions }}</text>
+<text class="hero-label muted" x="20" y="135">contributions, all time</text>
+<g transform="translate(0 53)">
+{% for bar in card.bars %}
+<path class="{{ 'latest' if bar.latest else 'year' }}" d="M{{ bar.x }} {{ bar.y + bar.height }}v-{{ bar.height - bar.radius }}q0-{{ bar.radius }} {{ bar.radius }}-{{ bar.radius }}h{{ 20 - 2 * bar.radius }}q{{ bar.radius }} 0 {{ bar.radius }} {{ bar.radius }}v{{ bar.height - bar.radius }}z"/>
+<text class="small muted" x="{{ bar.x + 10 }}" y="82" text-anchor="middle">{{ bar.label }}</text>
+{% endfor %}
+</g>
+<path class="rule" d="M20 152.5H380"/>
+{% for metric in card.metrics %}
+<text class="value" x="{{ metric.x }}" y="181">{{ metric.value }}</text>
+<text class="small muted" x="{{ metric.x }}" y="198">{{ metric.label }}</text>
+{% endfor %}
+{% endblock %}
