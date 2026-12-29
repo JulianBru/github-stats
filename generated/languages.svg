@@ -1,266 +1,57 @@
-<svg id="gh-dark-mode-only" width="360" height="210" xmlns="http://www.w3.org/2000/svg">
+<svg id="gh-dark-mode-only" xmlns="http://www.w3.org/2000/svg" width="400" height="220" viewBox="0 0 400 220" role="img" aria-label="Languages by file size: Lua 99.18%, C# 0.61%, PowerShell 0.09%, HTML 0.05%, CSS 0.02%, JavaScript 0.02%, Python 0.02%">
 <style>
+/* Light by default. The #gh-dark-mode-only fragment in the image URL makes the
+   root element the :target, which switches to the dark colors. */
 svg {
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji;
-  font-size: 14px;
-  line-height: 21px;
+  --surface: #ffffff; --border: #d1d9e0; --text: #1f2328; --muted: #59636e;
+  --track: #e6eaef; --bar: #aceebb; --bar-latest: #1a7f37;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
 }
-
-#background {
-  width: calc(100% - 10px);
-  height: calc(100% - 10px);
-  fill: white;
-  stroke: rgb(225, 228, 232);
-  stroke-width: 1px;
-  rx: 6px;
-  ry: 6px;
+#gh-dark-mode-only:target {
+  --surface: #0d1117; --border: #3d444d; --text: #f0f6fc; --muted: #9198a1;
+  --track: #262c36; --bar: #1f5c2e; --bar-latest: #3fb950;
 }
-
-#gh-dark-mode-only:target #background {
-  fill: #0d1117;
-  stroke-width: 0.5px;
-}
-
-foreignObject {
-  width: calc(100% - 10px - 32px);
-  height: calc(100% - 10px - 24px);
-}
-
-h2 {
-  margin-top: 0;
-  margin-bottom: 0.75em;
-  line-height: 24px;
-  font-size: 16px;
-  font-weight: 600;
-  color: rgb(36, 41, 46);
-  fill: rgb(36, 41, 46);
-}
-
-#gh-dark-mode-only:target h2 {
-  color: #c9d1d9;
-  fill: #c9d1d9;
-}
-
-ul {
-  list-style: none;
-  padding-left: 0;
-  margin-top: 0;
-  margin-bottom: 0;
-}
-
-li {
-  display: inline-flex;
-  font-size: 12px;
-  margin-right: 2ch;
-  align-items: center;
-  flex-wrap: nowrap;
-  transform: translateX(-500%);
-  animation: slideIn 2s ease-in-out forwards;
-}
-
-@keyframes slideIn {
-  to {
-    transform: translateX(0);
-  }
-}
-
-div.ellipsis {
-  height: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.octicon {
-  fill: rgb(88, 96, 105);
-  margin-right: 0.5ch;
-  vertical-align: top;
-}
-
-#gh-dark-mode-only:target .octicon {
-  color: #8b949e;
-  fill: #8b949e;
-}
-
-.progress {
-  display: flex;
-  height: 8px;
-  overflow: hidden;
-  background-color: rgb(225, 228, 232);
-  border-radius: 6px;
-  outline: 1px solid transparent;
-  margin-bottom: 1em;
-}
-
-#gh-dark-mode-only:target .progress {
-  background-color: rgba(110, 118, 129, 0.4);
-}
-
-.progress-item {
-  outline: 2px solid rgb(225, 228, 232);
-  border-collapse: collapse;
-}
-
-#gh-dark-mode-only:target .progress-item {
-  outline: 2px solid #393f47;
-}
-
-.lang {
-  font-weight: 600;
-  margin-right: 4px;
-  color: rgb(36, 41, 46);
-}
-
-#gh-dark-mode-only:target .lang {
-  color: #c9d1d9;
-}
-
-.percent {
-  color: rgb(88, 96, 105)
-}
-
-#gh-dark-mode-only:target .percent {
-  color: #8b949e;
-}
+text { fill: var(--text); font-size: 12px; }
+.muted { fill: var(--muted); }
+.title { font-size: 14px; font-weight: 600; }
+.card { fill: var(--surface); stroke: var(--border); }
+.language { fill: var(--light); }
+#gh-dark-mode-only:target .language { fill: var(--dark); }
+.top { font-size: 20px; }
+.name { font-weight: 600; }
+.track { fill: var(--track); }
 </style>
-<g>
-<rect x="5" y="5" id="background" />
-<g>
-<foreignObject x="21" y="17" width="318" height="176">
-<div xmlns="http://www.w3.org/1999/xhtml" class="ellipsis">
-
-<h2>Languages Used (By File Size)</h2>
-
-<div>
-<span class="progress">
-<span style="background-color: #000080;width: 99.177%;" class="progress-item"></span><span style="background-color: #7355dd;width: 0.609%;" class="progress-item"></span><span style="background-color: #012456;width: 0.095%;" class="progress-item"></span><span style="background-color: #e34c26;width: 0.049%;" class="progress-item"></span><span style="background-color: #663399;width: 0.023%;" class="progress-item"></span><span style="background-color: #f1e05a;width: 0.021%;" class="progress-item"></span><span style="background-color: #3572A5;width: 0.017%;" class="progress-item"></span><span style="background-color: #89e051;width: 0.004%;" class="progress-item"></span><span style="background-color: #3178c6;width: 0.002%;" class="progress-item"></span><span style="background-color: #e38c00;width: 0.001%;" class="progress-item"></span><span style="background-color: #384d54;width: 0.001%;" class="progress-item"></span><span style="background-color: #000000;width: 0.000%;" class="progress-item"></span><span style="background-color: #fcb32c;width: 0.000%;" class="progress-item"></span>
-</span>
-</div>
-
-<ul>
-
-
-<li style="animation-delay: 0ms;">
-<svg xmlns="http://www.w3.org/2000/svg" class="octicon" style="fill:#000080;"
-viewBox="0 0 16 16" version="1.1" width="16" height="16"><path
-fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
-<span class="lang">Lua</span>
-<span class="percent">99.18%</span>
-</li>
-
-
-<li style="animation-delay: 150ms;">
-<svg xmlns="http://www.w3.org/2000/svg" class="octicon" style="fill:#7355dd;"
-viewBox="0 0 16 16" version="1.1" width="16" height="16"><path
-fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
-<span class="lang">C#</span>
-<span class="percent">0.61%</span>
-</li>
-
-
-<li style="animation-delay: 300ms;">
-<svg xmlns="http://www.w3.org/2000/svg" class="octicon" style="fill:#012456;"
-viewBox="0 0 16 16" version="1.1" width="16" height="16"><path
-fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
-<span class="lang">PowerShell</span>
-<span class="percent">0.09%</span>
-</li>
-
-
-<li style="animation-delay: 450ms;">
-<svg xmlns="http://www.w3.org/2000/svg" class="octicon" style="fill:#e34c26;"
-viewBox="0 0 16 16" version="1.1" width="16" height="16"><path
-fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
-<span class="lang">HTML</span>
-<span class="percent">0.05%</span>
-</li>
-
-
-<li style="animation-delay: 600ms;">
-<svg xmlns="http://www.w3.org/2000/svg" class="octicon" style="fill:#663399;"
-viewBox="0 0 16 16" version="1.1" width="16" height="16"><path
-fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
-<span class="lang">CSS</span>
-<span class="percent">0.02%</span>
-</li>
-
-
-<li style="animation-delay: 750ms;">
-<svg xmlns="http://www.w3.org/2000/svg" class="octicon" style="fill:#f1e05a;"
-viewBox="0 0 16 16" version="1.1" width="16" height="16"><path
-fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
-<span class="lang">JavaScript</span>
-<span class="percent">0.02%</span>
-</li>
-
-
-<li style="animation-delay: 900ms;">
-<svg xmlns="http://www.w3.org/2000/svg" class="octicon" style="fill:#3572A5;"
-viewBox="0 0 16 16" version="1.1" width="16" height="16"><path
-fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
-<span class="lang">Python</span>
-<span class="percent">0.02%</span>
-</li>
-
-
-<li style="animation-delay: 1050ms;">
-<svg xmlns="http://www.w3.org/2000/svg" class="octicon" style="fill:#89e051;"
-viewBox="0 0 16 16" version="1.1" width="16" height="16"><path
-fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
-<span class="lang">Shell</span>
-<span class="percent">0.00%</span>
-</li>
-
-
-<li style="animation-delay: 1200ms;">
-<svg xmlns="http://www.w3.org/2000/svg" class="octicon" style="fill:#3178c6;"
-viewBox="0 0 16 16" version="1.1" width="16" height="16"><path
-fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
-<span class="lang">TypeScript</span>
-<span class="percent">0.00%</span>
-</li>
-
-
-<li style="animation-delay: 1350ms;">
-<svg xmlns="http://www.w3.org/2000/svg" class="octicon" style="fill:#e38c00;"
-viewBox="0 0 16 16" version="1.1" width="16" height="16"><path
-fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
-<span class="lang">TSQL</span>
-<span class="percent">0.00%</span>
-</li>
-
-
-<li style="animation-delay: 1500ms;">
-<svg xmlns="http://www.w3.org/2000/svg" class="octicon" style="fill:#384d54;"
-viewBox="0 0 16 16" version="1.1" width="16" height="16"><path
-fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
-<span class="lang">Dockerfile</span>
-<span class="percent">0.00%</span>
-</li>
-
-
-<li style="animation-delay: 1650ms;">
-<svg xmlns="http://www.w3.org/2000/svg" class="octicon" style="fill:#000000;"
-viewBox="0 0 16 16" version="1.1" width="16" height="16"><path
-fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
-<span class="lang">Linker Script</span>
-<span class="percent">0.00%</span>
-</li>
-
-
-<li style="animation-delay: 1800ms;">
-<svg xmlns="http://www.w3.org/2000/svg" class="octicon" style="fill:#fcb32c;"
-viewBox="0 0 16 16" version="1.1" width="16" height="16"><path
-fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
-<span class="lang">MDX</span>
-<span class="percent">0.00%</span>
-</li>
-
-
-
-</ul>
-
-</div>
-</foreignObject>
+<rect class="card" x="0.5" y="0.5" width="399" height="219" rx="8"/>
+<text class="title" x="20" y="34">Languages</text>
+<text class="muted" x="380" y="34" text-anchor="end">by file size</text>
+<clipPath id="bar"><rect x="20" y="82" width="360" height="8" rx="4"/></clipPath>
+<circle class="language" style="--light:#000080;--dark:#5959ac" cx="24" cy="62" r="4"/>
+<text class="top" x="36" y="69"><tspan class="name">Lua</tspan><tspan class="muted" dx="8">99.18%</tspan></text>
+<g clip-path="url(#bar)"><rect class="language" style="--light:#000080;--dark:#5959ac" x="20.0" y="82" width="352.11" height="8"/>
+<rect class="muted" x="374.11" y="82" width="5.89" height="8"/>
 </g>
+<clipPath id="zoom"><rect x="20" y="98" width="360" height="16" rx="4"/></clipPath>
+<path class="track" d="M374.11 90H380V106H20Z"/>
+<g clip-path="url(#zoom)"><rect class="language" style="--light:#7355dd;--dark:#7355dd" x="20.0" y="106" width="245.3" height="8"/>
+<rect class="language" style="--light:#012456;--dark:#4d6689" x="267.3" y="106" width="40.76" height="8"/>
+<rect class="language" style="--light:#e34c26;--dark:#e34c26" x="310.05" y="106" width="22.5" height="8"/>
+<rect class="language" style="--light:#663399;--dark:#7d52a8" x="334.55" y="106" width="12.15" height="8"/>
+<rect class="language" style="--light:#f1e05a;--dark:#f1e05a" x="348.7" y="106" width="11.36" height="8"/>
+<rect class="language" style="--light:#3572A5;--dark:#3572A5" x="362.05" y="106" width="9.76" height="8"/>
+<rect class="muted" x="373.82" y="106" width="6.18" height="8"/>
 </g>
+<text class="muted" x="20" y="139">The other 0.82%, enlarged</text>
+<text class="muted" x="380" y="139" text-anchor="end">6 more below 0.01%</text>
+<circle class="language" style="--light:#7355dd;--dark:#7355dd" cx="24.0" cy="163" r="4"/>
+<text x="34.0" y="167">C#<tspan class="muted" dx="6">0.61%</tspan></text>
+<circle class="language" style="--light:#012456;--dark:#4d6689" cx="133.4" cy="163" r="4"/>
+<text x="143.4" y="167">PowerShell<tspan class="muted" dx="6">0.09%</tspan></text>
+<circle class="language" style="--light:#e34c26;--dark:#e34c26" cx="286.0" cy="163" r="4"/>
+<text x="296.0" y="167">HTML<tspan class="muted" dx="6">0.05%</tspan></text>
+<circle class="language" style="--light:#663399;--dark:#7d52a8" cx="24.0" cy="188" r="4"/>
+<text x="34.0" y="192">CSS<tspan class="muted" dx="6">0.02%</tspan></text>
+<circle class="language" style="--light:#f1e05a;--dark:#f1e05a" cx="133.4" cy="188" r="4"/>
+<text x="143.4" y="192">JavaScript<tspan class="muted" dx="6">0.02%</tspan></text>
+<circle class="language" style="--light:#3572A5;--dark:#3572A5" cx="286.0" cy="188" r="4"/>
+<text x="296.0" y="192">Python<tspan class="muted" dx="6">0.02%</tspan></text>
 </svg>
