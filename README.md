@@ -39,19 +39,16 @@ service would be unable to access.
 
 ## Disclaimer
 
-If the project is used with an access token that has sufficient permissions to
-read private repositories, it may leak details about those repositories in
-error messages. For example, the `aiohttp` library—used for asynchronous API
-requests—may include the requested URL in exceptions, which can leak the name
-of private repositories. If there is an exception caused by `aiohttp`, this
-exception will be viewable in the Actions tab of the repository fork, and
-anyone may be able to see the name of one or more private repositories.
+Workflow logs of a public repository are public. The code therefore never logs
+repository names, URLs or API responses.
 
 Due to some issues with the GitHub statistics API, there are some situations
 where it returns inaccurate results. Specifically, the repository view count
 statistics and total lines of code modified are probably somewhat inaccurate.
 Unexpectedly, these values will become more accurate over time as GitHub
-caches statistics for your repositories. Additionally, repositories that were
+caches statistics for your repositories. If GitHub has not finished counting the
+lines of every repository, the card keeps the last complete number, which is
+stored in `generated/state.json`. Additionally, repositories that were
 last contributed to more than a year ago may not be included in the statistics
 due to limitations in the results returned by the API.
 
@@ -123,6 +120,16 @@ For more information on inaccuracies, see issue
    statistics images.
 10. Star this repo if you like it!
 
+
+# Development
+
+Requires Python 3.12 or newer.
+
+```sh
+pip install -e ".[dev]"
+pytest
+ACCESS_TOKEN=... python -m github_stats --output /tmp/stats
+```
 
 # Support the Project
 
