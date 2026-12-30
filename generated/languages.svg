@@ -1,4 +1,4 @@
-<svg id="gh-dark-mode-only" xmlns="http://www.w3.org/2000/svg" width="400" height="220" viewBox="0 0 400 220" role="img" aria-label="Languages by file size: Lua 48.58%, C# 23.43%, Rust 21.44%, HTML 2.70%, TypeScript 0.73%, PowerShell 0.68%, Python 0.65%">
+<svg id="gh-dark-mode-only" xmlns="http://www.w3.org/2000/svg" width="400" height="220" viewBox="0 0 400 220" role="img" aria-label="Languages by file size: Lua 48.57%, C# 23.43%, Rust 21.44%, HTML 2.70%, TypeScript 0.73%, PowerShell 0.68%, Python 0.66%">
 <style>
 /* Light by default. The #gh-dark-mode-only fragment in the image URL makes the
    root element the :target, which switches to the dark colors. */
@@ -26,14 +26,14 @@ text { fill: var(--text); font-size: 12px; }
 <text class="muted" x="380" y="34" text-anchor="end">by file size</text>
 <clipPath id="bar"><rect x="20" y="82" width="360" height="8" rx="4"/></clipPath>
 <circle class="language" style="--light:#000080;--dark:#5959ac" cx="24" cy="62" r="4"/>
-<text class="top" x="36" y="69"><tspan class="name">Lua</tspan><tspan class="muted" dx="8">48.58%</tspan></text>
-<g clip-path="url(#bar)"><rect class="language" style="--light:#000080;--dark:#5959ac" x="20.0" y="82" width="159.42" height="8"/>
-<rect class="language" style="--light:#7355dd;--dark:#7355dd" x="181.42" y="82" width="78.44" height="8"/>
-<rect class="language" style="--light:#dea584;--dark:#dea584" x="261.86" y="82" width="72.05" height="8"/>
-<rect class="language" style="--light:#e34c26;--dark:#e34c26" x="335.91" y="82" width="11.7" height="8"/>
-<rect class="language" style="--light:#3178c6;--dark:#3178c6" x="349.61" y="82" width="5.36" height="8"/>
-<rect class="language" style="--light:#012456;--dark:#4d6689" x="356.97" y="82" width="5.18" height="8"/>
-<rect class="language" style="--light:#3572A5;--dark:#3572A5" x="364.15" y="82" width="5.09" height="8"/>
+<text class="top" x="36" y="69"><tspan class="name">Lua</tspan><tspan class="muted" dx="8">48.57%</tspan></text>
+<g clip-path="url(#bar)"><rect class="language" style="--light:#000080;--dark:#5959ac" x="20.0" y="82" width="159.39" height="8"/>
+<rect class="language" style="--light:#7355dd;--dark:#7355dd" x="181.39" y="82" width="78.43" height="8"/>
+<rect class="language" style="--light:#dea584;--dark:#dea584" x="261.82" y="82" width="72.04" height="8"/>
+<rect class="language" style="--light:#e34c26;--dark:#e34c26" x="335.86" y="82" width="11.7" height="8"/>
+<rect class="language" style="--light:#3178c6;--dark:#3178c6" x="349.57" y="82" width="5.35" height="8"/>
+<rect class="language" style="--light:#012456;--dark:#4d6689" x="356.92" y="82" width="5.18" height="8"/>
+<rect class="language" style="--light:#3572A5;--dark:#3572A5" x="364.1" y="82" width="5.14" height="8"/>
 <rect class="muted" x="371.23" y="82" width="8.77" height="8"/>
 </g>
 <text class="muted" x="380" y="198" text-anchor="end">12 more</text>
@@ -48,5 +48,5 @@ text { fill: var(--text); font-size: 12px; }
 <circle class="language" style="--light:#012456;--dark:#4d6689" cx="24.0" cy="171" r="4"/>
 <text x="34.0" y="175">PowerShell<tspan class="muted" dx="6">0.68%</tspan></text>
 <circle class="language" style="--light:#3572A5;--dark:#3572A5" cx="262.5" cy="171" r="4"/>
-<text x="272.5" y="175">Python<tspan class="muted" dx="6">0.65%</tspan></text>
+<text x="272.5" y="175">Python<tspan class="muted" dx="6">0.66%</tspan></text>
 </svg>
