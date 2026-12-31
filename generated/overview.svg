@@ -1,4 +1,4 @@
-<svg id="gh-dark-mode-only" xmlns="http://www.w3.org/2000/svg" width="400" height="220" viewBox="0 0 400 220" role="img" aria-label="Julian on GitHub: 3,276 contributions, Lines changed: 2.8M, Repositories: 23, Stars: 2, Forks: 0, Views, 14 days: 10">
+<svg id="gh-dark-mode-only" xmlns="http://www.w3.org/2000/svg" width="400" height="220" viewBox="0 0 400 220" role="img" aria-label="Julian on GitHub: 3,276 contributions, Lines changed: 2.8M, Repositories: 23, Stars: 2, Forks: 0, Views, 14 days: 6">
 <style>
 /* Light by default. The #gh-dark-mode-only fragment in the image URL makes the
    root element the :target, which switches to the dark colors. */
@@ -52,6 +52,6 @@ text { fill: var(--text); font-size: 12px; }
 <text class="small muted" x="202.7" y="198">Stars</text>
 <text class="value" x="248.3" y="181">0</text>
 <text class="small muted" x="248.3" y="198">Forks</text>
-<text class="value" x="296.4" y="181">10</text>
+<text class="value" x="296.4" y="181">6</text>
 <text class="small muted" x="296.4" y="198">Views, 14 days</text>
 </svg>
