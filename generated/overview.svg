@@ -31,17 +31,17 @@ text { fill: var(--text); font-size: 12px; }
 <text class="hero-label muted" x="20" y="135">contributions, all time</text>
 <g transform="translate(0 53)">
 <path class="year" d="M230 68v-1q0-2 2-2h16q2 0 2 2v1z"/>
-<text class="small muted" x="240" y="82" text-anchor="middle">21</text>
+<text class="small muted" x="240" y="82" text-anchor="middle">22</text>
 <path class="year" d="M256 68v-1q0-2 2-2h16q2 0 2 2v1z"/>
-<text class="small muted" x="266" y="82" text-anchor="middle">22</text>
+<text class="small muted" x="266" y="82" text-anchor="middle">23</text>
 <path class="year" d="M282 68v-1q0-2 2-2h16q2 0 2 2v1z"/>
-<text class="small muted" x="292" y="82" text-anchor="middle">23</text>
+<text class="small muted" x="292" y="82" text-anchor="middle">24</text>
 <path class="year" d="M308 68v-1q0-2 2-2h16q2 0 2 2v1z"/>
-<text class="small muted" x="318" y="82" text-anchor="middle">24</text>
-<path class="year" d="M334 68v-1q0-2 2-2h16q2 0 2 2v1z"/>
-<text class="small muted" x="344" y="82" text-anchor="middle">25</text>
-<path class="latest" d="M360 68v-65q0-3 3-3h14q3 0 3 3v65z"/>
-<text class="small muted" x="370" y="82" text-anchor="middle">26</text>
+<text class="small muted" x="318" y="82" text-anchor="middle">25</text>
+<path class="year" d="M334 68v-65q0-3 3-3h14q3 0 3 3v65z"/>
+<text class="small muted" x="344" y="82" text-anchor="middle">26</text>
+<path class="latest" d="M360 68v-1q0-0 0-0h20q0 0 0 0v1z"/>
+<text class="small muted" x="370" y="82" text-anchor="middle">27</text>
 </g>
 <path class="rule" d="M20 152.5H380"/>
 <text class="value" x="20.0" y="181">2.8M</text>
